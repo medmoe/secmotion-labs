@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" class="nojs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender's Lab · S1.02</title>
+<meta name="description" content="SecMotion Defender's Lab for S1.02 Salts and Rainbow Tables: synthetic data, three questions, checked instantly.">
+<style>
+:root{--bg:#0B1220;--panel:#131C31;--edge:#2A3857;--text:#E8EEF9;--muted:#8A99B8;
+--amber:#FBBF24;--blue:#5B7CFA;--green:#4ADE80;--cyan:#22D3EE;--red:#F87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.55 "DejaVu Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+a{color:var(--cyan)} a:hover{color:var(--text)}
+code,pre,.mono{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace}
+code{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:0 4px;
+font-size:.92em;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--edge);padding-bottom:16px;margin-bottom:8px}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);
+font-size:.9rem;letter-spacing:.04em}
+.brand b{color:var(--text)} .brand .slash{color:var(--green)}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+h1 .id{color:var(--muted);font-weight:normal;margin-right:8px}
+.meta{color:var(--muted);font-size:.92rem;display:flex;gap:6px 18px;flex-wrap:wrap}
+section{background:var(--panel);border:1px solid var(--edge);border-radius:10px;
+padding:16px 18px;margin:18px 0}
+section>h2{font-size:.8rem;letter-spacing:.14em;color:var(--muted);margin:0 0 10px;font-weight:bold}
+.file{border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin:10px 0;background:var(--bg)}
+.filehead{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;
+border-bottom:1px solid var(--edge);font-size:.9rem}
+pre{margin:0;padding:12px;overflow-x:auto;font-size:.88rem;line-height:1.5}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--muted);font-weight:bold}
+td code{white-space:nowrap;overflow-wrap:normal}
+.file td{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+font-size:.82rem}
+.file td.long{overflow-wrap:anywhere;min-width:17ch}
+.file td.short{white-space:nowrap}
+.file td.text{min-width:16ch}
+@media (max-width:520px){th,td{padding:5px 7px}}
+ol{padding-left:1.4em} li{margin:6px 0}
+.muted{color:var(--muted)}
+.callout{border-left:3px solid var(--amber);padding:6px 12px;margin-top:12px;color:var(--text)}
+details summary{cursor:pointer;color:var(--amber);font-weight:bold;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:8px}
+.answers h2,.answers h3{font-size:1rem}
+.ext{font-size:.75rem;color:var(--muted);border:1px solid var(--edge);border-radius:4px;
+padding:0 5px;margin-left:6px}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--edge);padding-top:14px}
+footer nav{margin-top:8px}
+.q{border-top:1px solid var(--edge);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.q>p.qt{margin:0 0 8px} .q .num{color:var(--amber);font-weight:bold;margin-right:4px}
+.check{background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.nojs .check,.nojs .jsonly,.js .nojsonly{display:none}
+.ask{margin:0 0 6px;color:var(--muted);font-size:.92rem}
+.tip{margin:0 0 6px;color:var(--muted);font-size:.8rem}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0}
+.item+.item{border-top:1px solid var(--edge)}
+.item .lab{flex:1 1 16em;min-width:0;overflow-wrap:break-word}
+.detail{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+select,input[type=text]{font:inherit;font-size:16px;background:var(--panel);color:var(--text);
+border:1px solid var(--edge);border-radius:6px;padding:6px 8px;min-height:40px}
+select{min-width:9.5em} input[type=text]{width:11em}
+.numbox{display:flex;align-items:center;gap:6px;flex-wrap:wrap} .unit{color:var(--muted)}
+.tick{display:flex;gap:10px;align-items:flex-start;flex:1 1 100%;cursor:pointer;min-height:32px}
+input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.chips{display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:6px;
+padding:4px 10px;cursor:pointer;font-family:"DejaVu Sans Mono",ui-monospace,monospace;min-height:40px}
+.fb{flex:1 1 100%;font-size:.9rem;display:none}
+.item.ok .fb,.item.no .fb,.item.shown .fb{display:block}
+.item.ok .fb::before{content:"✓ ";color:var(--green);font-weight:bold}
+.item.no .fb::before{content:"✗ ";color:var(--red);font-weight:bold}
+.item.shown .fb::before{content:"→ ";color:var(--amber);font-weight:bold}
+.item.ok select,.item.ok input[type=text]{border-color:var(--green)}
+.item.no select,.item.no input[type=text]{border-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:inherit;border-radius:6px;padding:8px 16px;min-height:42px;cursor:pointer;
+border:1px solid var(--edge);background:var(--panel);color:var(--text)}
+button.go{background:var(--green);border-color:var(--green);color:var(--bg);font-weight:bold}
+.score{color:var(--muted);font-size:.92rem}
+.score.all{color:var(--green);font-weight:bold}
+.open{margin:0;border-left:3px solid var(--amber);padding-left:10px}
+.discuss{border-left:3px solid var(--cyan);padding:6px 12px;margin:16px 0 4px}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><span><b>Sec<span class="slash">/</span>Motion</b> · Defender's Lab</span></div>
+<h1><span class="id">S1.02</span>Salts and Rainbow Tables</h1>
+<div class="meta"><span>Security+ (SY0-701) objectives: 1.4 hashing, salting, key stretching · 2.4 password attacks</span>
+<span>~10–15 min · beginner</span></div>
+</header>
+<section><h2>THE DATA</h2>
+<p>Byte Bakery (fictional, like every name here) has changed how it stores passwords three times since 2015, and never re-hashed the old accounts. The table leaked. You're on the defence team: work out what the attacker can see and what it would cost them.</p>
+<ul><li><code>password_table.csv</code>: 8 made-up customers, the year the account was created, the scheme in use that year, the salt and the stored hash. PBKDF2 means PBKDF2-HMAC-SHA256 with 600,000 rounds, as in the video. Every hash is real; the passwords are random and never written down.</li></ul>
+<p>No tools needed: compare the columns, then arithmetic.</p>
+<div class='file'><div class='filehead'><span class='mono'>password_table.csv</span><a href='password_table.csv' download>⬇ download</a></div><div class='scroll'><table><thead><tr><th>row</th><th>user</th><th>created</th><th>scheme</th><th>salt (hex)</th><th>hash (hex)</th></tr></thead><tbody><tr><td class='short'>1</td><td class='short'>alice</td><td class='short'>2015</td><td class='text'>SHA-256, no salt</td><td class='short'></td><td class='long'>aea298aea8ba6812cb1ddbaff5f4c7e34e0d28e099ec36f4596f5f8b1269b8ee</td></tr><tr><td class='short'>2</td><td class='short'>bob</td><td class='short'>2016</td><td class='text'>SHA-256, no salt</td><td class='short'></td><td class='long'>e9d89f002bd70cf2db324629d99d49a0cdec9995fb734a43909e5d736e1dd428</td></tr><tr><td class='short'>3</td><td class='short'>carol</td><td class='short'>2016</td><td class='text'>SHA-256, no salt</td><td class='short'></td><td class='long'>aea298aea8ba6812cb1ddbaff5f4c7e34e0d28e099ec36f4596f5f8b1269b8ee</td></tr><tr><td class='short'>4</td><td class='short'>dave</td><td class='short'>2018</td><td class='text'>SHA-256 + site salt</td><td class='long'>6279746562616b6572792d73616c7421</td><td class='long'>dd8ac7764e1df26287ac855591f1cb02a72d76676212a2eb19d9d72a313500bc</td></tr><tr><td class='short'>5</td><td class='short'>erin</td><td class='short'>2019</td><td class='text'>SHA-256 + site salt</td><td class='long'>6279746562616b6572792d73616c7421</td><td class='long'>dd8ac7764e1df26287ac855591f1cb02a72d76676212a2eb19d9d72a313500bc</td></tr><tr><td class='short'>6</td><td class='short'>frank</td><td class='short'>2021</td><td class='text'>SHA-256 + own salt</td><td class='long'>55b6df44f4279235e0ad366f6e614f37</td><td class='long'>1d3dd65932f145741497f1826e85ac1a516ab4668de6b0f2c4fe8318cd98e0b2</td></tr><tr><td class='short'>7</td><td class='short'>grace</td><td class='short'>2024</td><td class='text'>PBKDF2 + own salt</td><td class='long'>599c081e7bdd15149f37bd0fe516b857</td><td class='long'>a22b0ce2be585dba462bea8cf5ca7ee32f5b7fae9c4ed16951d50355a4f9d0b9</td></tr><tr><td class='short'>8</td><td class='short'>heidi</td><td class='short'>2025</td><td class='text'>PBKDF2 + own salt</td><td class='long'>6746558bdd03bf67a7a6f250ecfa3c58</td><td class='long'>e0d6d276b8981ebe2c21f1ae48240a73fad4964bf0c3e7ac59ef36282ccfab2d</td></tr></tbody></table></div></div>
+</section>
+<section><h2>QUESTIONS</h2>
+<p class="muted jsonly">Answer on the page and press <strong>Check</strong>: right answers explain
+why, wrong ones get a hint, so try again. Your answers stay in this browser only.</p>
+<p class="muted nojsonly">Turn on JavaScript to check your answers here; the full worked answers
+are at the end.</p>
+<div class='q'><p class='qt'><span class='num'>1.</span><strong>Read.</strong> Without cracking anything: which rows can you tell share a password with another row?</p><div class='check' data-q='1'><p class='ask'>Tick every row whose shared password you can see.</p><div class='item' data-i='0'><label class='tick'><input type='checkbox' id='q1-0'><span class='lab'>1 · alice<span class='detail'>SHA-256, no salt · hash aea298ae…</span></span></label><div class='fb'></div></div><div class='item' data-i='1'><label class='tick'><input type='checkbox' id='q1-1'><span class='lab'>2 · bob<span class='detail'>SHA-256, no salt · hash e9d89f00…</span></span></label><div class='fb'></div></div><div class='item' data-i='2'><label class='tick'><input type='checkbox' id='q1-2'><span class='lab'>3 · carol<span class='detail'>SHA-256, no salt · hash aea298ae…</span></span></label><div class='fb'></div></div><div class='item' data-i='3'><label class='tick'><input type='checkbox' id='q1-3'><span class='lab'>4 · dave<span class='detail'>SHA-256 + site salt · salt 62797465… · hash dd8ac776…</span></span></label><div class='fb'></div></div><div class='item' data-i='4'><label class='tick'><input type='checkbox' id='q1-4'><span class='lab'>5 · erin<span class='detail'>SHA-256 + site salt · salt 62797465… · hash dd8ac776…</span></span></label><div class='fb'></div></div><div class='item' data-i='5'><label class='tick'><input type='checkbox' id='q1-5'><span class='lab'>6 · frank<span class='detail'>SHA-256 + own salt · salt 55b6df44… · hash 1d3dd659…</span></span></label><div class='fb'></div></div><div class='item' data-i='6'><label class='tick'><input type='checkbox' id='q1-6'><span class='lab'>7 · grace<span class='detail'>PBKDF2 + own salt · salt 599c081e… · hash a22b0ce2…</span></span></label><div class='fb'></div></div><div class='item' data-i='7'><label class='tick'><input type='checkbox' id='q1-7'><span class='lab'>8 · heidi<span class='detail'>PBKDF2 + own salt · salt 6746558b… · hash e0d6d276…</span></span></label><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div><div class='q'><p class='qt'><span class='num'>2.</span><strong>Reason.</strong> An attacker has a precomputed table (a lookup or rainbow table). For each row: does a ready-made one work, only one built just for Byte Bakery, or no table at all (the attacker has to guess row by row)?</p><div class='check' data-q='2'><p class='ask'>Pick one for each row.</p><div class='item' data-i='0'><span class='lab'>1 · alice<span class='detail'>SHA-256, no salt</span></span><select id='q2-0' aria-label='1 · alice'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='item' data-i='1'><span class='lab'>2 · bob<span class='detail'>SHA-256, no salt</span></span><select id='q2-1' aria-label='2 · bob'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='item' data-i='2'><span class='lab'>3 · carol<span class='detail'>SHA-256, no salt</span></span><select id='q2-2' aria-label='3 · carol'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='item' data-i='3'><span class='lab'>4 · dave<span class='detail'>SHA-256 + site salt</span></span><select id='q2-3' aria-label='4 · dave'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='item' data-i='4'><span class='lab'>5 · erin<span class='detail'>SHA-256 + site salt</span></span><select id='q2-4' aria-label='5 · erin'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='item' data-i='5'><span class='lab'>6 · frank<span class='detail'>SHA-256 + own salt</span></span><select id='q2-5' aria-label='6 · frank'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='item' data-i='6'><span class='lab'>7 · grace<span class='detail'>PBKDF2 + own salt</span></span><select id='q2-6' aria-label='7 · grace'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='item' data-i='7'><span class='lab'>8 · heidi<span class='detail'>PBKDF2 + own salt</span></span><select id='q2-7' aria-label='8 · heidi'><option value=''>choose…</option><option>ready-made table works</option><option>only a table made for this site</option><option>no table: row by row</option></select><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div><div class='q'><p class='qt'><span class='num'>3.</span><strong>Apply.</strong> The attacker tries a list of 10,000,000 guesses on one laptop core, at the video's measured speeds: 1,377,186 SHA-256 a second, 0.4123 s per PBKDF2 guess. How long for rows 1–3 together, for row 6 alone, and for row 7 alone?</p><div class='check' data-q='3'><p class='ask'>Fill in each box (round as you like).</p><p class='tip'>Any way of writing a number works: 263158, 263,158, 2.6e5, 2.6×10^5, 18 billion; a time also as 4 min 21 s.</p><div class='item' data-i='0'><label class='lab' for='q3-0'>rows 1–3 together</label><span class='numbox'><input id='q3-0' type='text' inputmode='decimal' autocomplete='off' placeholder='your answer'> <span class='unit'>seconds</span></span><div class='fb'></div></div><div class='item' data-i='1'><label class='lab' for='q3-1'>row 6 alone (its own salt, still SHA-256)</label><span class='numbox'><input id='q3-1' type='text' inputmode='decimal' autocomplete='off' placeholder='your answer'> <span class='unit'>seconds</span></span><div class='fb'></div></div><div class='item' data-i='2'><label class='lab' for='q3-2'>row 7 alone (PBKDF2)</label><span class='numbox'><input id='q3-2' type='text' inputmode='decimal' autocomplete='off' placeholder='your answer'> <span class='unit'>days</span></span><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div>
+<p class='discuss'><strong>Your turn:</strong> This week the bakery can force a password reset on one group only: A, rows 1–3 (no salt), or B, rows 4–5 (one salt for the whole site). Which? Reply A or B. Reply under the video.</p>
+<details class='answers'><summary>▸ The full worked answers</summary><h2>Worked answers</h2>
+<p>The passwords are random strings from the project's code, never written out: the lab is about what the table gives away, not about guessing.</p>
+<h3>1. Who shares a password, visibly</h3>
+<div class='scroll'><table><thead><tr><th>Row</th><th>User</th><th>Scheme</th><th>Visibly shared?</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td>alice</td><td>SHA-256, no salt</td><td>yes</td><td>same hash as row 3, no salt: same password. The attacker learns it for free.</td></tr><tr><td>2</td><td>bob</td><td>SHA-256, no salt</td><td>no</td><td>its hash appears nowhere else. (It does share a password with row 8, but row 8's own salt and PBKDF2 hide that.)</td></tr><tr><td>3</td><td>carol</td><td>SHA-256, no salt</td><td>yes</td><td>same hash as row 1, no salt: same password.</td></tr><tr><td>4</td><td>dave</td><td>SHA-256 + site salt</td><td>yes</td><td>same salt and same hash as row 5. One salt for the whole site is no salt between customers: identical passwords still give identical hashes.</td></tr><tr><td>5</td><td>erin</td><td>SHA-256 + site salt</td><td>yes</td><td>same salt and same hash as row 4: same password.</td></tr><tr><td>6</td><td>frank</td><td>SHA-256 + own salt</td><td>no</td><td>it actually has alice's password, but its own salt makes its hash unique: you can't tell. That is what a salt is for.</td></tr><tr><td>7</td><td>grace</td><td>PBKDF2 + own salt</td><td>no</td><td>unique salt, unique hash: nothing to see.</td></tr><tr><td>8</td><td>heidi</td><td>PBKDF2 + own salt</td><td>no</td><td>it has bob's password, but its own salt hides it.</td></tr></tbody></table></div>
+<h3>2. Precomputed tables, row by row</h3>
+<div class='scroll'><table><thead><tr><th>Row</th><th>Scheme</th><th>A table?</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td>SHA-256, no salt</td><td>ready-made table works</td><td>a plain SHA-256 is the same on every site: a table built years ago, for anyone, already covers it.</td></tr><tr><td>2</td><td>SHA-256, no salt</td><td>ready-made table works</td><td>a plain SHA-256 is the same on every site: a table built years ago, for anyone, already covers it.</td></tr><tr><td>3</td><td>SHA-256, no salt</td><td>ready-made table works</td><td>a plain SHA-256 is the same on every site: a table built years ago, for anyone, already covers it.</td></tr><tr><td>4</td><td>SHA-256 + site salt</td><td>only a table made for this site</td><td>the site salt is stored right in the table, so the attacker builds one table for this salt and it covers every customer at once. Costly once, then cheap.</td></tr><tr><td>5</td><td>SHA-256 + site salt</td><td>only a table made for this site</td><td>the site salt is stored right in the table, so the attacker builds one table for this salt and it covers every customer at once. Costly once, then cheap.</td></tr><tr><td>6</td><td>SHA-256 + own salt</td><td>no table: row by row</td><td>its own random salt: a table would have to be built for this one row, which is slower than just guessing it. Precomputation is dead; only guessing is left.</td></tr><tr><td>7</td><td>PBKDF2 + own salt</td><td>no table: row by row</td><td>its own random salt: a table would have to be built for this one row, which is slower than just guessing it. Precomputation is dead; only guessing is left.</td></tr><tr><td>8</td><td>PBKDF2 + own salt</td><td>no table: row by row</td><td>its own random salt: a table would have to be built for this one row, which is slower than just guessing it. Precomputation is dead; only guessing is left.</td></tr></tbody></table></div>
+<h3>3. The arithmetic</h3>
+<ul><li>Rows 1–3 together: 10,000,000 ÷ 1,377,186 a second ≈ <strong>7.3 s</strong>. Each guess is hashed once and compared with all three rows (and with every other unsalted row in the leak).</li><li>Row 6 alone: also ≈ <strong>7.3 s</strong>. A salt doesn't make a guess any slower; it stops the work being shared, so every salted row costs a full pass of its own.</li><li>Row 7 alone: 10,000,000 × 0.4123 s = 4,123,000 s ≈ <strong>47.7 days</strong>, for one customer. That is the slow hash's job.</li></ul>
+<h3>The fix, per row</h3>
+<div class='scroll'><table><thead><tr><th>Row</th><th>Fix</th></tr></thead><tbody><tr><td>1</td><td>re-hash with PBKDF2 (or Argon2id / bcrypt) and its own salt at the next login; until then, wrap the old hash: PBKDF2(old hash, new salt), and unwrap at login.</td></tr><tr><td>2</td><td>re-hash with PBKDF2 (or Argon2id / bcrypt) and its own salt at the next login; until then, wrap the old hash: PBKDF2(old hash, new salt), and unwrap at login.</td></tr><tr><td>3</td><td>re-hash with PBKDF2 (or Argon2id / bcrypt) and its own salt at the next login; until then, wrap the old hash: PBKDF2(old hash, new salt), and unwrap at login.</td></tr><tr><td>4</td><td>re-hash with PBKDF2 (or Argon2id / bcrypt) and its own salt at the next login; until then, wrap the old hash: PBKDF2(old hash, new salt), and unwrap at login.</td></tr><tr><td>5</td><td>re-hash with PBKDF2 (or Argon2id / bcrypt) and its own salt at the next login; until then, wrap the old hash: PBKDF2(old hash, new salt), and unwrap at login.</td></tr><tr><td>6</td><td>re-hash with PBKDF2 (or Argon2id / bcrypt) and its own salt at the next login; until then, wrap the old hash: PBKDF2(old hash, new salt), and unwrap at login.</td></tr><tr><td>7</td><td>already right: keep it.</td></tr><tr><td>8</td><td>already right: keep it.</td></tr></tbody></table></div>
+<p>And the pepper from the video: one secret key in a vault, mixed into every hash, so a stolen table alone isn't enough.</p></details>
+</section>
+<section><h2>GO FURTHER (EXTERNAL, FREE, LEGAL)</h2><ul><li><a href='https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html' rel='noopener'>OWASP Password Storage Cheat Sheet</a><span class='ext'>external</span> <span class='muted'>how passwords should be stored today, and how to upgrade old hashes (rows 1–6)</span></li><li><a href='https://pages.nist.gov/800-63-4/sp800-63b.html' rel='noopener'>NIST SP 800-63B-4, §3.1.1.2 Password Verifiers</a><span class='ext'>external</span> <span class='muted'>the US standard: salted and hashed, salt at least 32 bits and chosen to avoid collisions. Which rows break it?</span></li></ul></section>
+<footer>Everything here is synthetic: Byte Bakery is fictional, names are reserved
+<span class="mono">.example</span> domains, addresses are documentation IPs.
+Analysis and defence only.
+<nav><a href="../">All labs ▸</a></nav></footer>
+</main>
+<script type="application/json" id="key">{"id": "S1.02", "checks": {"1": {"kind": "ticks", "ask": "Tick every row whose shared password you can see.", "items": [{"label": "1 · alice", "detail": "SHA-256, no salt · hash aea298ae…", "answer": true, "why": "same hash as row 3, no salt: same password. The attacker learns it for free.", "hint": "Look for a hash that appears twice, and check the salt column too."}, {"label": "2 · bob", "detail": "SHA-256, no salt · hash e9d89f00…", "answer": false, "why": "its hash appears nowhere else. (It does share a password with row 8, but row 8's own salt and PBKDF2 hide that.)", "hint": "Is this exact hash anywhere else in the table?"}, {"label": "3 · carol", "detail": "SHA-256, no salt · hash aea298ae…", "answer": true, "why": "same hash as row 1, no salt: same password.", "hint": "Look for a hash that appears twice, and check the salt column too."}, {"label": "4 · dave", "detail": "SHA-256 + site salt · salt 62797465… · hash dd8ac776…", "answer": true, "why": "same salt and same hash as row 5. One salt for the whole site is no salt between customers: identical passwords still give identical hashes.", "hint": "Look for a hash that appears twice, and check the salt column too."}, {"label": "5 · erin", "detail": "SHA-256 + site salt · salt 62797465… · hash dd8ac776…", "answer": true, "why": "same salt and same hash as row 4: same password.", "hint": "Look for a hash that appears twice, and check the salt column too."}, {"label": "6 · frank", "detail": "SHA-256 + own salt · salt 55b6df44… · hash 1d3dd659…", "answer": false, "why": "it actually has alice's password, but its own salt makes its hash unique: you can't tell. That is what a salt is for.", "hint": "Is this exact hash anywhere else in the table?"}, {"label": "7 · grace", "detail": "PBKDF2 + own salt · salt 599c081e… · hash a22b0ce2…", "answer": false, "why": "unique salt, unique hash: nothing to see.", "hint": "Is this exact hash anywhere else in the table?"}, {"label": "8 · heidi", "detail": "PBKDF2 + own salt · salt 6746558b… · hash e0d6d276…", "answer": false, "why": "it has bob's password, but its own salt hides it.", "hint": "Is this exact hash anywhere else in the table?"}]}, "2": {"kind": "choice", "ask": "Pick one for each row.", "options": ["ready-made table works", "only a table made for this site", "no table: row by row"], "items": [{"label": "1 · alice", "detail": "SHA-256, no salt", "answer": "ready-made table works", "why": "a plain SHA-256 is the same on every site: a table built years ago, for anyone, already covers it.", "hint": "No salt: is a plain SHA-256 of a password any different on another site?"}, {"label": "2 · bob", "detail": "SHA-256, no salt", "answer": "ready-made table works", "why": "a plain SHA-256 is the same on every site: a table built years ago, for anyone, already covers it.", "hint": "No salt: is a plain SHA-256 of a password any different on another site?"}, {"label": "3 · carol", "detail": "SHA-256, no salt", "answer": "ready-made table works", "why": "a plain SHA-256 is the same on every site: a table built years ago, for anyone, already covers it.", "hint": "No salt: is a plain SHA-256 of a password any different on another site?"}, {"label": "4 · dave", "detail": "SHA-256 + site salt", "answer": "only a table made for this site", "why": "the site salt is stored right in the table, so the attacker builds one table for this salt and it covers every customer at once. Costly once, then cheap.", "hint": "A table is built for one salt. Where is this salt stored, and who else has it?"}, {"label": "5 · erin", "detail": "SHA-256 + site salt", "answer": "only a table made for this site", "why": "the site salt is stored right in the table, so the attacker builds one table for this salt and it covers every customer at once. Costly once, then cheap.", "hint": "A table is built for one salt. Where is this salt stored, and who else has it?"}, {"label": "6 · frank", "detail": "SHA-256 + own salt", "answer": "no table: row by row", "why": "its own random salt: a table would have to be built for this one row, which is slower than just guessing it. Precomputation is dead; only guessing is left.", "hint": "A table is built for one salt. Who else has this row's salt?"}, {"label": "7 · grace", "detail": "PBKDF2 + own salt", "answer": "no table: row by row", "why": "its own random salt: a table would have to be built for this one row, which is slower than just guessing it. Precomputation is dead; only guessing is left.", "hint": "A table is built for one salt. Who else has this row's salt?"}, {"label": "8 · heidi", "detail": "PBKDF2 + own salt", "answer": "no table: row by row", "why": "its own random salt: a table would have to be built for this one row, which is slower than just guessing it. Precomputation is dead; only guessing is left.", "hint": "A table is built for one salt. Who else has this row's salt?"}]}, "3": {"kind": "number", "ask": "Fill in each box (round as you like).", "items": [{"label": "rows 1–3 together", "answer": 7.3, "tol": 0.1, "unit": "seconds", "hint": "No salt: hash each guess once, compare with all three. 10,000,000 ÷ 1,377,186.", "why": "10,000,000 ÷ 1,377,186 ≈ 7.3 s for all three at once."}, {"label": "row 6 alone (its own salt, still SHA-256)", "answer": 7.3, "tol": 0.1, "unit": "seconds", "hint": "Salt + guess is still one SHA-256. Does the salt make it slower?", "why": "the same 7.3 s: a salt doesn't slow a guess, it only stops sharing. Every salted row needs its own pass."}, {"label": "row 7 alone (PBKDF2)", "answer": 47.7, "tol": 0.1, "unit": "days", "hint": "10,000,000 × 0.4123 s, then ÷ 86,400 seconds in a day.", "why": "10,000,000 × 0.4123 s ≈ 4,123,000 s ≈ 47.7 days, for one customer."}]}}}</script>
+<script>
+(function(){
+document.documentElement.className='js';
+var K=JSON.parse(document.getElementById('key').textContent),C=K.checks,store='secmotion-lab:'+K.id;
+function load(){try{return JSON.parse(localStorage.getItem(store))||{}}catch(e){return {}}}
+function save(){var s={};document.querySelectorAll('.check input,.check select').forEach(function(e){
+ s[e.id]=e.type==='checkbox'?e.checked:e.value});try{localStorage.setItem(store,JSON.stringify(s))}catch(e){}}
+var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',MULT={k:1e3,thousand:1e3,m:1e6,million:1e6,mn:1e6,b:1e9,bn:1e9,
+ billion:1e9,t:1e12,trillion:1e12};
+function num(s,unit){s=s.toLowerCase().replace(/[−–]/g,'-').replace(/[€$£]/g,'').replace(/^\s*(?:eur|usd|gbp)\s*/,'');
+ var d=s.match(/^\s*(\d+)\s*(?:min|m|:)\s*(\d+(?:\.\d+)?)?\s*(?:s|sec)?\s*$/);
+ if(d&&unit==='seconds')return 60*d[1]+(d[2]?+d[2]:0);
+ if(unit){var u=unit.toLowerCase().trim(),w=s.trim().match(/^(.*\d)\s*([a-z]+)\.?$/);
+  if(u&&s.trim().endsWith(u))s=s.trim().slice(0,-u.length);
+  else if(w&&!MULT[w[2]]&&(u.indexOf(w[2])===0||w[2].length>2&&u.indexOf(w[2].slice(0,-1))===0))s=w[1]}
+ s=s.replace(/[,\s_ ]/g,'').replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){
+  return '^'+m.split('').map(function(c){var d=SUP.indexOf(c);return d<0?'-':d}).join('')});
+ s=s.replace(/(?:×|x|\*)10\^?(-?\d+)/,'e$1').replace(/^10\^(-?\d+)/,'1e$1');
+ var m=s.match(/^(-?\d*\.?\d+(?:e[-+]?\d+)?)([a-z]*)$/);if(!m)return NaN;
+ if(!m[2])return parseFloat(m[1]);return MULT[m[2]]?parseFloat(m[1])*MULT[m[2]]:NaN}
+function same(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0})}
+function read(q,c,i,el){var key='q'+q+'-'+i;
+ if(c.kind==='choice')return el.querySelector('select').value;
+ if(c.kind==='ticks')return el.querySelector('input').checked;
+ if(c.kind==='multi')return c.options.filter(function(o,j){return document.getElementById(key+'-'+j).checked});
+ return el.querySelector('input').value}
+function right(c,it,v){if(c.kind==='number'){if(!v.trim())return null;var x=num(v,it.unit);if(isNaN(x))return 'bad';
+  return Math.abs(x-it.answer)<=Math.max((it.tol||0)*Math.abs(it.answer),1e-9)}
+ if(c.kind==='multi')return same(v,it.answer);if(c.kind==='choice'&&!v)return null;return v===it.answer}
+function shown(c,it){if(c.kind==='ticks')return it.answer?'tick it':'leave it';
+ if(c.kind==='multi')return it.answer.length?it.answer.join(' + '):'none';
+ if(c.kind==='number')return Number(it.answer).toLocaleString('en-US')+(it.unit?' '+it.unit:'');return it.answer}
+function check(box,reveal){var q=box.dataset.q,c=C[q],ok=0,blank=0;
+ box.querySelectorAll('.item').forEach(function(el){var i=+el.dataset.i,it=c.items[i],fb=el.querySelector('.fb');
+  el.classList.remove('ok','no','shown');var r=right(c,it,read(q,c,i,el));
+  if(reveal&&r!==true){el.classList.add('shown');fb.innerHTML=shown(c,it)+': '+it.why;return}
+  if(r===null){blank++;return}
+  if(r==='bad'){el.classList.add('no');fb.textContent='I can’t read that as a number. Try 263158, 2.6e5 or 18 billion.';return}
+  if(r){ok++;el.classList.add('ok');fb.innerHTML=it.why}
+  else{el.classList.add('no');fb.innerHTML=it.hint||(c.kind==='number'?'Not quite: check the arithmetic and the unit.':'Not quite: look at the data again.')}});
+ var n=c.items.length,sc=box.querySelector('.score');
+ sc.className='score'+(ok===n?' all':'');
+ sc.textContent=reveal?'answers shown':ok===n?'All '+n+' right ✓':ok+' of '+n+' right'+(blank?' · '+blank+' not answered':'')}
+var saved=load();
+document.querySelectorAll('.check input,.check select').forEach(function(e){if(e.id in saved){
+ if(e.type==='checkbox')e.checked=saved[e.id];else e.value=saved[e.id]}e.addEventListener('change',save)});
+document.querySelectorAll('.check').forEach(function(box){
+ box.querySelector('.go').addEventListener('click',function(){check(box,false)});
+ box.querySelector('.show').addEventListener('click',function(){check(box,true)});
+ box.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type==='text'){ev.preventDefault();check(box,false)}})});
+})();
+</script>
+</body></html>
