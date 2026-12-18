@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" class="nojs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender's Lab · S3.00</title>
+<meta name="description" content="SecMotion Defender's Lab for S3.00 What Happens When You Open a Website: synthetic data, three questions, checked instantly.">
+<style>
+:root{--bg:#0B1220;--panel:#131C31;--edge:#2A3857;--text:#E8EEF9;--muted:#8A99B8;
+--amber:#FBBF24;--blue:#5B7CFA;--green:#4ADE80;--cyan:#22D3EE;--red:#F87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.55 "DejaVu Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+a{color:var(--cyan)} a:hover{color:var(--text)}
+code,pre,.mono{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace}
+code{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:0 4px;
+font-size:.92em;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--edge);padding-bottom:16px;margin-bottom:8px}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);
+font-size:.9rem;letter-spacing:.04em}
+.brand b{color:var(--text)} .brand .slash{color:var(--green)}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+h1 .id{color:var(--muted);font-weight:normal;margin-right:8px}
+.meta{color:var(--muted);font-size:.92rem;display:flex;gap:6px 18px;flex-wrap:wrap}
+section{background:var(--panel);border:1px solid var(--edge);border-radius:10px;
+padding:16px 18px;margin:18px 0}
+section>h2{font-size:.8rem;letter-spacing:.14em;color:var(--muted);margin:0 0 10px;font-weight:bold}
+.file{border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin:10px 0;background:var(--bg)}
+.filehead{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;
+border-bottom:1px solid var(--edge);font-size:.9rem}
+pre{margin:0;padding:12px;overflow-x:auto;font-size:.88rem;line-height:1.5}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--muted);font-weight:bold}
+td code{white-space:nowrap;overflow-wrap:normal}
+.file td{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+font-size:.82rem}
+.file td.long{overflow-wrap:anywhere;min-width:17ch}
+.file td.short{white-space:nowrap}
+.file td.text{min-width:16ch}
+@media (max-width:520px){th,td{padding:5px 7px}}
+ol{padding-left:1.4em} li{margin:6px 0}
+.muted{color:var(--muted)}
+.callout{border-left:3px solid var(--amber);padding:6px 12px;margin-top:12px;color:var(--text)}
+details summary{cursor:pointer;color:var(--amber);font-weight:bold;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:8px}
+.answers h2,.answers h3{font-size:1rem}
+.ext{font-size:.75rem;color:var(--muted);border:1px solid var(--edge);border-radius:4px;
+padding:0 5px;margin-left:6px}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--edge);padding-top:14px}
+footer nav{margin-top:8px}
+.q{border-top:1px solid var(--edge);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.q>p.qt{margin:0 0 8px} .q .num{color:var(--amber);font-weight:bold;margin-right:4px}
+.check{background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.nojs .check,.nojs .jsonly,.js .nojsonly{display:none}
+.ask{margin:0 0 6px;color:var(--muted);font-size:.92rem}
+.tip{margin:0 0 6px;color:var(--muted);font-size:.8rem}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0}
+.item+.item{border-top:1px solid var(--edge)}
+.item .lab{flex:1 1 16em;min-width:0;overflow-wrap:break-word}
+.detail{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+select,input[type=text]{font:inherit;font-size:16px;background:var(--panel);color:var(--text);
+border:1px solid var(--edge);border-radius:6px;padding:6px 8px;min-height:40px}
+select{min-width:9.5em} input[type=text]{width:11em}
+.numbox{display:flex;align-items:center;gap:6px;flex-wrap:wrap} .unit{color:var(--muted)}
+.tick{display:flex;gap:10px;align-items:flex-start;flex:1 1 100%;cursor:pointer;min-height:32px}
+input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.chips{display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:6px;
+padding:4px 10px;cursor:pointer;font-family:"DejaVu Sans Mono",ui-monospace,monospace;min-height:40px}
+.fb{flex:1 1 100%;font-size:.9rem;display:none}
+.item.ok .fb,.item.no .fb,.item.shown .fb{display:block}
+.item.ok .fb::before{content:"✓ ";color:var(--green);font-weight:bold}
+.item.no .fb::before{content:"✗ ";color:var(--red);font-weight:bold}
+.item.shown .fb::before{content:"→ ";color:var(--amber);font-weight:bold}
+.item.ok select,.item.ok input[type=text]{border-color:var(--green)}
+.item.no select,.item.no input[type=text]{border-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:inherit;border-radius:6px;padding:8px 16px;min-height:42px;cursor:pointer;
+border:1px solid var(--edge);background:var(--panel);color:var(--text)}
+button.go{background:var(--green);border-color:var(--green);color:var(--bg);font-weight:bold}
+.score{color:var(--muted);font-size:.92rem}
+.score.all{color:var(--green);font-weight:bold}
+.open{margin:0;border-left:3px solid var(--amber);padding-left:10px}
+.discuss{border-left:3px solid var(--cyan);padding:6px 12px;margin:16px 0 4px}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><span><b>Sec<span class="slash">/</span>Motion</b> · Defender's Lab</span></div>
+<h1><span class="id">S3.00</span>What Happens When You Open a Website</h1>
+<div class="meta"><span>Security+ (SY0-701): the foundation for 2.3 (web vulnerabilities: SQL injection, XSS) and 3.2 (secure communication)</span>
+<span>~10–15 min · beginner</span></div>
+</header>
+<section><h2>THE DATA</h2>
+<p>Byte Bakery is fictional; every link uses reserved .example names or documentation addresses.</p>
+<ul><li><code>links.txt</code>: 10 links that mention Byte Bakery.</li><li><code>visit.csv</code>: the 6 requests Alice's browser makes on one visit. The shop's first response sets <code>session=c52316d6…; Path=/</code>.</li></ul>
+<div class='file'><div class='filehead'><span class='mono'>links.txt</span><a href='links.txt' download>⬇ download</a></div><pre> 1  https://shop.bytebakery.example/menu
+ 2  https://bytebakery.example/about
+ 3  https://shop.bytebakery.example.verify-account.example/login
+ 4  https://help.example/shop.bytebakery.example/reset
+ 5  https://shop.bytebakery.example@198.51.100.99/login
+ 6  https://cdn.bytebakery.example/croissant.jpg
+ 7  https://bytebakery-example.example/login
+ 8  http://shop.bytebakery.example/login
+ 9  https://pay.bytebakery.example/checkout?next=https://stats.example/
+10  https://www.bytebakery.example.example/login</pre></div><div class='file'><div class='filehead'><span class='mono'>visit.csv</span><a href='visit.csv' download>⬇ download</a></div><div class='scroll'><table><thead><tr><th>step</th><th>request</th><th>what happened</th></tr></thead><tbody><tr><td class='short'>1</td><td class='text'>GET https://shop.<wbr>bytebakery.<wbr>example/menu</td><td class='text'>Alice opens the menu; the response sets her session cookie</td></tr><tr><td class='short'>2</td><td class='text'>GET https://stats.<wbr>example/count.<wbr>js</td><td class='text'>the page&#x27;s analytics script</td></tr><tr><td class='short'>3</td><td class='text'>GET https://cdn.<wbr>bytebakery.<wbr>example/croissant.<wbr>jpg</td><td class='text'>the page&#x27;s picture</td></tr><tr><td class='short'>4</td><td class='text'>GET https://shop.<wbr>bytebakery.<wbr>example/cart</td><td class='text'>she opens her basket</td></tr><tr><td class='short'>5</td><td class='text'>GET https://pay.<wbr>bytebakery.<wbr>example/checkout</td><td class='text'>she goes to pay</td></tr><tr><td class='short'>6</td><td class='text'>GET https://shop.<wbr>bytebakery.<wbr>example.<wbr>verify-account.<wbr>example/login</td><td class='text'>later, she taps a link in an email</td></tr></tbody></table></div></div>
+</section>
+<section><h2>QUESTIONS</h2>
+<p class="muted jsonly">Answer on the page and press <strong>Check</strong>: right answers explain
+why, wrong ones get a hint, so try again. Your answers stay in this browser only.</p>
+<p class="muted nojsonly">Turn on JavaScript to check your answers here; the full worked answers
+are at the end.</p>
+<div class='q'><p class='qt'><span class='num'>1.</span>For each link in <code>links.txt</code>, find the host and read it right to left: does Byte Bakery own it, or someone else?</p><div class='check' data-q='1'><p class='ask'>Pick the owner of each link's host.</p><div class='item' data-i='0'><span class='lab'>1 · <code>https://shop.<wbr>bytebakery.<wbr>example/menu</code></span><select id='q1-0' aria-label='1 · `https://shop.bytebakery.example/menu`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='1'><span class='lab'>2 · <code>https://bytebakery.<wbr>example/about</code></span><select id='q1-1' aria-label='2 · `https://bytebakery.example/about`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='2'><span class='lab'>3 · <code>https://shop.<wbr>bytebakery.<wbr>example.<wbr>verify-account.<wbr>example/login</code></span><select id='q1-2' aria-label='3 · `https://shop.bytebakery.example.verify-account.example/login`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='3'><span class='lab'>4 · <code>https://help.<wbr>example/shop.<wbr>bytebakery.<wbr>example/reset</code></span><select id='q1-3' aria-label='4 · `https://help.example/shop.bytebakery.example/reset`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='4'><span class='lab'>5 · <code>https://shop.<wbr>bytebakery.<wbr>example@198.<wbr>51.<wbr>100.<wbr>99/login</code></span><select id='q1-4' aria-label='5 · `https://shop.bytebakery.example@198.51.100.99/login`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='5'><span class='lab'>6 · <code>https://cdn.<wbr>bytebakery.<wbr>example/croissant.<wbr>jpg</code></span><select id='q1-5' aria-label='6 · `https://cdn.bytebakery.example/croissant.jpg`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='6'><span class='lab'>7 · <code>https://bytebakery-example.<wbr>example/login</code></span><select id='q1-6' aria-label='7 · `https://bytebakery-example.example/login`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='7'><span class='lab'>8 · <code>http://shop.<wbr>bytebakery.<wbr>example/login</code></span><select id='q1-7' aria-label='8 · `http://shop.bytebakery.example/login`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='8'><span class='lab'>9 · <code>https://pay.<wbr>bytebakery.<wbr>example/checkout?next=https://stats.<wbr>example/</code></span><select id='q1-8' aria-label='9 · `https://pay.bytebakery.example/checkout?next=https://stats.example/`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='9'><span class='lab'>10 · <code>https://www.<wbr>bytebakery.<wbr>example.<wbr>example/login</code></span><select id='q1-9' aria-label='10 · `https://www.bytebakery.example.example/login`'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div><div class='q'><p class='qt'><span class='num'>2.</span>Which links would you log in to as a Byte Bakery customer, and why not the others?</p><div class='check' data-q='2'><p class='ask'>Tick every link you would log in to.</p><div class='item' data-i='0'><label class='tick'><input type='checkbox' id='q2-0'><span class='lab'>1 · <code>https://shop.<wbr>bytebakery.<wbr>example/menu</code></span></label><div class='fb'></div></div><div class='item' data-i='1'><label class='tick'><input type='checkbox' id='q2-1'><span class='lab'>2 · <code>https://bytebakery.<wbr>example/about</code></span></label><div class='fb'></div></div><div class='item' data-i='2'><label class='tick'><input type='checkbox' id='q2-2'><span class='lab'>3 · <code>https://shop.<wbr>bytebakery.<wbr>example.<wbr>verify-account.<wbr>example/login</code></span></label><div class='fb'></div></div><div class='item' data-i='3'><label class='tick'><input type='checkbox' id='q2-3'><span class='lab'>4 · <code>https://help.<wbr>example/shop.<wbr>bytebakery.<wbr>example/reset</code></span></label><div class='fb'></div></div><div class='item' data-i='4'><label class='tick'><input type='checkbox' id='q2-4'><span class='lab'>5 · <code>https://shop.<wbr>bytebakery.<wbr>example@198.<wbr>51.<wbr>100.<wbr>99/login</code></span></label><div class='fb'></div></div><div class='item' data-i='5'><label class='tick'><input type='checkbox' id='q2-5'><span class='lab'>6 · <code>https://cdn.<wbr>bytebakery.<wbr>example/croissant.<wbr>jpg</code></span></label><div class='fb'></div></div><div class='item' data-i='6'><label class='tick'><input type='checkbox' id='q2-6'><span class='lab'>7 · <code>https://bytebakery-example.<wbr>example/login</code></span></label><div class='fb'></div></div><div class='item' data-i='7'><label class='tick'><input type='checkbox' id='q2-7'><span class='lab'>8 · <code>http://shop.<wbr>bytebakery.<wbr>example/login</code></span></label><div class='fb'></div></div><div class='item' data-i='8'><label class='tick'><input type='checkbox' id='q2-8'><span class='lab'>9 · <code>https://pay.<wbr>bytebakery.<wbr>example/checkout?next=https://stats.<wbr>example/</code></span></label><div class='fb'></div></div><div class='item' data-i='9'><label class='tick'><input type='checkbox' id='q2-9'><span class='lab'>10 · <code>https://www.<wbr>bytebakery.<wbr>example.<wbr>example/login</code></span></label><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div><div class='q'><p class='qt'><span class='num'>3.</span><code>visit.csv</code> is Alice's browser on one visit. Which requests carry her session cookie, and why do the others go without?</p><div class='check' data-q='3'><p class='ask'>Tick every request that carries Alice's session cookie.</p><div class='item' data-i='0'><label class='tick'><input type='checkbox' id='q3-0'><span class='lab'>1 · <code>https://shop.<wbr>bytebakery.<wbr>example/menu</code><span class='detail'>Alice opens the menu; the response sets her session cookie</span></span></label><div class='fb'></div></div><div class='item' data-i='1'><label class='tick'><input type='checkbox' id='q3-1'><span class='lab'>2 · <code>https://stats.<wbr>example/count.<wbr>js</code><span class='detail'>the page's analytics script</span></span></label><div class='fb'></div></div><div class='item' data-i='2'><label class='tick'><input type='checkbox' id='q3-2'><span class='lab'>3 · <code>https://cdn.<wbr>bytebakery.<wbr>example/croissant.<wbr>jpg</code><span class='detail'>the page's picture</span></span></label><div class='fb'></div></div><div class='item' data-i='3'><label class='tick'><input type='checkbox' id='q3-3'><span class='lab'>4 · <code>https://shop.<wbr>bytebakery.<wbr>example/cart</code><span class='detail'>she opens her basket</span></span></label><div class='fb'></div></div><div class='item' data-i='4'><label class='tick'><input type='checkbox' id='q3-4'><span class='lab'>5 · <code>https://pay.<wbr>bytebakery.<wbr>example/checkout</code><span class='detail'>she goes to pay</span></span></label><div class='fb'></div></div><div class='item' data-i='5'><label class='tick'><input type='checkbox' id='q3-5'><span class='lab'>6 · <code>https://shop.<wbr>bytebakery.<wbr>example.<wbr>verify-account.<wbr>example/login</code><span class='detail'>later, she taps a link in an email</span></span></label><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div>
+<p class='discuss'><strong>Your turn:</strong> Which of the fake links would have fooled you at a glance? Reply with its number. Reply under the video.</p>
+<details class='answers'><summary>▸ The full worked answers</summary><h2>Worked answers</h2>
+<h3>The links</h3>
+<div class='scroll'><table><thead><tr><th>#</th><th>Host</th><th>Owner</th><th>Log in?</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td><code>shop.bytebakery.example</code></td><td><code>bytebakery.example</code></td><td>yes</td><td>Byte Bakery, over HTTPS</td></tr><tr><td>2</td><td><code>bytebakery.example</code></td><td><code>bytebakery.example</code></td><td>yes</td><td>Byte Bakery, over HTTPS</td></tr><tr><td>3</td><td><code>shop.bytebakery.example.verify-account.example</code></td><td><code>verify-account.example</code></td><td>no</td><td>owned by verify-account.example</td></tr><tr><td>4</td><td><code>help.example</code></td><td><code>help.example</code></td><td>no</td><td>owned by help.example</td></tr><tr><td>5</td><td><code>198.51.100.99</code></td><td><code>198.51.100.99</code></td><td>no</td><td>owned by 198.51.100.99</td></tr><tr><td>6</td><td><code>cdn.bytebakery.example</code></td><td><code>bytebakery.example</code></td><td>yes</td><td>Byte Bakery, over HTTPS</td></tr><tr><td>7</td><td><code>bytebakery-example.example</code></td><td><code>bytebakery-example.example</code></td><td>no</td><td>owned by bytebakery-example.example</td></tr><tr><td>8</td><td><code>shop.bytebakery.example</code></td><td><code>bytebakery.example</code></td><td>no</td><td>Byte Bakery, but not HTTPS</td></tr><tr><td>9</td><td><code>pay.bytebakery.example</code></td><td><code>bytebakery.example</code></td><td>yes</td><td>Byte Bakery, over HTTPS</td></tr><tr><td>10</td><td><code>www.bytebakery.example.example</code></td><td><code>example.example</code></td><td>no</td><td>owned by example.example</td></tr></tbody></table></div>
+<p>Link 9: the host <code>pay.bytebakery.example</code> decides where you go. Everything after <code>?</code> is the query, data handed to Byte Bakery's page; <code>stats.example</code> is just text in it.</p>
+<h3>The visit</h3>
+<div class='scroll'><table><thead><tr><th>Step</th><th>Host</th><th>Cookie sent?</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td><code>shop.bytebakery.example</code></td><td>no</td><td>not yet: the cookie arrives with this request's response, so the first request goes without.</td></tr><tr><td>2</td><td><code>stats.example</code></td><td>no</td><td><code>stats.example</code> is another company's host. The shop's cookie goes back only to the shop.</td></tr><tr><td>3</td><td><code>cdn.bytebakery.example</code></td><td>no</td><td><code>cdn.bytebakery.example</code> is Byte Bakery's, but it is a different host from the one that set the cookie.</td></tr><tr><td>4</td><td><code>shop.bytebakery.example</code></td><td>yes</td><td><code>shop.bytebakery.example</code> set the cookie in step 1, so the browser adds <code>Cookie: session=…</code> by itself.</td></tr><tr><td>5</td><td><code>pay.bytebakery.example</code></td><td>no</td><td><code>pay.bytebakery.example</code> is the same company but a different host. The cookie goes back only to the exact host that set it.</td></tr><tr><td>6</td><td><code>shop.bytebakery.example.verify-account.example</code></td><td>no</td><td>this host is owned by <code>verify-account.example</code>, not Byte Bakery, so it gets no cookie. That is why a fake page asks for your password: it cannot borrow your session.</td></tr></tbody></table></div>
+<p>Whoever holds the session cookie is Alice, which is why it stays with one host, and why it should only ever travel over HTTPS.</p></details>
+</section>
+<section><h2>GO FURTHER (EXTERNAL, FREE, LEGAL)</h2><ul><li><a href='https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL' rel='noopener'>MDN: What is a URL?</a><span class='ext'>external</span> <span class='muted'>the parts of a URL, with examples to try</span></li><li><a href='https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview' rel='noopener'>MDN: An overview of HTTP</a><span class='ext'>external</span> <span class='muted'>then open your browser&#x27;s DevTools → Network tab on any site: which requests carry a Cookie line, and to which hosts?</span></li></ul></section>
+<footer>Everything here is synthetic: Byte Bakery is fictional, names are reserved
+<span class="mono">.example</span> domains, addresses are documentation IPs.
+Analysis and defence only.
+<nav><a href="../">All labs ▸</a></nav></footer>
+</main>
+<script type="application/json" id="key">{"id": "S3.00", "checks": {"1": {"kind": "choice", "ask": "Pick the owner of each link's host.", "options": ["Byte Bakery", "someone else"], "items": [{"label": "1 · `https://shop.bytebakery.example/menu`", "answer": "Byte Bakery", "why": "the host is <code>shop.bytebakery.example<\/code>, owned by <code>bytebakery.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "2 · `https://bytebakery.example/about`", "answer": "Byte Bakery", "why": "the host is <code>bytebakery.example<\/code>, owned by <code>bytebakery.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "3 · `https://shop.bytebakery.example.verify-account.example/login`", "answer": "someone else", "why": "the host is <code>shop.bytebakery.example.verify-account.example<\/code>, owned by <code>verify-account.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "4 · `https://help.example/shop.bytebakery.example/reset`", "answer": "someone else", "why": "the host is <code>help.example<\/code>, owned by <code>help.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "5 · `https://shop.bytebakery.example@198.51.100.99/login`", "answer": "someone else", "why": "the host is <code>198.51.100.99<\/code>, owned by <code>198.51.100.99<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "6 · `https://cdn.bytebakery.example/croissant.jpg`", "answer": "Byte Bakery", "why": "the host is <code>cdn.bytebakery.example<\/code>, owned by <code>bytebakery.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "7 · `https://bytebakery-example.example/login`", "answer": "someone else", "why": "the host is <code>bytebakery-example.example<\/code>, owned by <code>bytebakery-example.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "8 · `http://shop.bytebakery.example/login`", "answer": "Byte Bakery", "why": "the host is <code>shop.bytebakery.example<\/code>, owned by <code>bytebakery.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "9 · `https://pay.bytebakery.example/checkout?next=https://stats.example/`", "answer": "Byte Bakery", "why": "the host is <code>pay.bytebakery.example<\/code>, owned by <code>bytebakery.example<\/code>. Everything after <code>?<\/code> is the query, data handed to that page, so <code>stats.example<\/code> is just text in it.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}, {"label": "10 · `https://www.bytebakery.example.example/login`", "answer": "someone else", "why": "the host is <code>www.bytebakery.example.example<\/code>, owned by <code>example.example<\/code>.", "hint": "The host sits between :// and the next / (after any @). Its last two labels name the owner."}]}, "2": {"kind": "ticks", "ask": "Tick every link you would log in to.", "items": [{"label": "1 · `https://shop.bytebakery.example/menu`", "answer": true, "why": "Byte Bakery, over HTTPS.", "hint": "It is Byte Bakery's own host over HTTPS."}, {"label": "2 · `https://bytebakery.example/about`", "answer": true, "why": "Byte Bakery, over HTTPS.", "hint": "It is Byte Bakery's own host over HTTPS."}, {"label": "3 · `https://shop.bytebakery.example.verify-account.example/login`", "answer": false, "why": "owned by verify-account.example.", "hint": "Check who owns the host, and the scheme."}, {"label": "4 · `https://help.example/shop.bytebakery.example/reset`", "answer": false, "why": "owned by help.example.", "hint": "Check who owns the host, and the scheme."}, {"label": "5 · `https://shop.bytebakery.example@198.51.100.99/login`", "answer": false, "why": "owned by 198.51.100.99.", "hint": "Check who owns the host, and the scheme."}, {"label": "6 · `https://cdn.bytebakery.example/croissant.jpg`", "answer": true, "why": "Byte Bakery, over HTTPS.", "hint": "It is Byte Bakery's own host over HTTPS."}, {"label": "7 · `https://bytebakery-example.example/login`", "answer": false, "why": "owned by bytebakery-example.example.", "hint": "Check who owns the host, and the scheme."}, {"label": "8 · `http://shop.bytebakery.example/login`", "answer": false, "why": "Byte Bakery, but not HTTPS.", "hint": "Check who owns the host, and the scheme."}, {"label": "9 · `https://pay.bytebakery.example/checkout?next=https://stats.example/`", "answer": true, "why": "Byte Bakery, over HTTPS.", "hint": "It is Byte Bakery's own host over HTTPS."}, {"label": "10 · `https://www.bytebakery.example.example/login`", "answer": false, "why": "owned by example.example.", "hint": "Check who owns the host, and the scheme."}]}, "3": {"kind": "ticks", "ask": "Tick every request that carries Alice's session cookie.", "items": [{"label": "1 · `https://shop.bytebakery.example/menu`", "detail": "Alice opens the menu; the response sets her session cookie", "answer": false, "why": "not yet: the cookie arrives with this request's response, so the first request goes without.", "hint": "A cookie goes back only to the exact host that set it, and only after it has been set."}, {"label": "2 · `https://stats.example/count.js`", "detail": "the page's analytics script", "answer": false, "why": "<code>stats.example<\/code> is another company's host. The shop's cookie goes back only to the shop.", "hint": "A cookie goes back only to the exact host that set it, and only after it has been set."}, {"label": "3 · `https://cdn.bytebakery.example/croissant.jpg`", "detail": "the page's picture", "answer": false, "why": "<code>cdn.bytebakery.example<\/code> is Byte Bakery's, but it is a different host from the one that set the cookie.", "hint": "A cookie goes back only to the exact host that set it, and only after it has been set."}, {"label": "4 · `https://shop.bytebakery.example/cart`", "detail": "she opens her basket", "answer": true, "why": "<code>shop.bytebakery.example<\/code> set the cookie in step 1, so the browser adds <code>Cookie: session=…<\/code> by itself.", "hint": "Which host set the cookie in step 1? It goes back there."}, {"label": "5 · `https://pay.bytebakery.example/checkout`", "detail": "she goes to pay", "answer": false, "why": "<code>pay.bytebakery.example<\/code> is the same company but a different host. The cookie goes back only to the exact host that set it.", "hint": "A cookie goes back only to the exact host that set it, and only after it has been set."}, {"label": "6 · `https://shop.bytebakery.example.verify-account.example/login`", "detail": "later, she taps a link in an email", "answer": false, "why": "this host is owned by <code>verify-account.example<\/code>, not Byte Bakery, so it gets no cookie. That is why a fake page asks for your password: it cannot borrow your session.", "hint": "A cookie goes back only to the exact host that set it, and only after it has been set."}]}}}</script>
+<script>
+(function(){
+document.documentElement.className='js';
+var K=JSON.parse(document.getElementById('key').textContent),C=K.checks,store='secmotion-lab:'+K.id;
+function load(){try{return JSON.parse(localStorage.getItem(store))||{}}catch(e){return {}}}
+function save(){var s={};document.querySelectorAll('.check input,.check select').forEach(function(e){
+ s[e.id]=e.type==='checkbox'?e.checked:e.value});try{localStorage.setItem(store,JSON.stringify(s))}catch(e){}}
+var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',MULT={k:1e3,thousand:1e3,m:1e6,million:1e6,mn:1e6,b:1e9,bn:1e9,
+ billion:1e9,t:1e12,trillion:1e12};
+function num(s,unit){s=s.toLowerCase().replace(/[−–]/g,'-').replace(/[€$£]/g,'').replace(/^\s*(?:eur|usd|gbp)\s*/,'');
+ var d=s.match(/^\s*(\d+)\s*(?:min|m|:)\s*(\d+(?:\.\d+)?)?\s*(?:s|sec)?\s*$/);
+ if(d&&unit==='seconds')return 60*d[1]+(d[2]?+d[2]:0);
+ if(unit){var u=unit.toLowerCase().trim(),w=s.trim().match(/^(.*\d)\s*([a-z]+)\.?$/);
+  if(u&&s.trim().endsWith(u))s=s.trim().slice(0,-u.length);
+  else if(w&&!MULT[w[2]]&&(u.indexOf(w[2])===0||w[2].length>2&&u.indexOf(w[2].slice(0,-1))===0))s=w[1]}
+ s=s.replace(/[,\s_ ]/g,'').replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){
+  return '^'+m.split('').map(function(c){var d=SUP.indexOf(c);return d<0?'-':d}).join('')});
+ s=s.replace(/(?:×|x|\*)10\^?(-?\d+)/,'e$1').replace(/^10\^(-?\d+)/,'1e$1');
+ var m=s.match(/^(-?\d*\.?\d+(?:e[-+]?\d+)?)([a-z]*)$/);if(!m)return NaN;
+ if(!m[2])return parseFloat(m[1]);return MULT[m[2]]?parseFloat(m[1])*MULT[m[2]]:NaN}
+function same(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0})}
+function read(q,c,i,el){var key='q'+q+'-'+i;
+ if(c.kind==='choice')return el.querySelector('select').value;
+ if(c.kind==='ticks')return el.querySelector('input').checked;
+ if(c.kind==='multi')return c.options.filter(function(o,j){return document.getElementById(key+'-'+j).checked});
+ return el.querySelector('input').value}
+function right(c,it,v){if(c.kind==='number'){if(!v.trim())return null;var x=num(v,it.unit);if(isNaN(x))return 'bad';
+  return Math.abs(x-it.answer)<=Math.max((it.tol||0)*Math.abs(it.answer),1e-9)}
+ if(c.kind==='multi')return same(v,it.answer);if(c.kind==='choice'&&!v)return null;return v===it.answer}
+function shown(c,it){if(c.kind==='ticks')return it.answer?'tick it':'leave it';
+ if(c.kind==='multi')return it.answer.length?it.answer.join(' + '):'none';
+ if(c.kind==='number')return Number(it.answer).toLocaleString('en-US')+(it.unit?' '+it.unit:'');return it.answer}
+function check(box,reveal){var q=box.dataset.q,c=C[q],ok=0,blank=0;
+ box.querySelectorAll('.item').forEach(function(el){var i=+el.dataset.i,it=c.items[i],fb=el.querySelector('.fb');
+  el.classList.remove('ok','no','shown');var r=right(c,it,read(q,c,i,el));
+  if(reveal&&r!==true){el.classList.add('shown');fb.innerHTML=shown(c,it)+': '+it.why;return}
+  if(r===null){blank++;return}
+  if(r==='bad'){el.classList.add('no');fb.textContent='I can’t read that as a number. Try 263158, 2.6e5 or 18 billion.';return}
+  if(r){ok++;el.classList.add('ok');fb.innerHTML=it.why}
+  else{el.classList.add('no');fb.innerHTML=it.hint||(c.kind==='number'?'Not quite: check the arithmetic and the unit.':'Not quite: look at the data again.')}});
+ var n=c.items.length,sc=box.querySelector('.score');
+ sc.className='score'+(ok===n?' all':'');
+ sc.textContent=reveal?'answers shown':ok===n?'All '+n+' right ✓':ok+' of '+n+' right'+(blank?' · '+blank+' not answered':'')}
+var saved=load();
+document.querySelectorAll('.check input,.check select').forEach(function(e){if(e.id in saved){
+ if(e.type==='checkbox')e.checked=saved[e.id];else e.value=saved[e.id]}e.addEventListener('change',save)});
+document.querySelectorAll('.check').forEach(function(box){
+ box.querySelector('.go').addEventListener('click',function(){check(box,false)});
+ box.querySelector('.show').addEventListener('click',function(){check(box,true)});
+ box.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type==='text'){ev.preventDefault();check(box,false)}})});
+})();
+</script>
+</body></html>

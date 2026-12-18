@@ -1,0 +1,10 @@
+ 1  https://shop.bytebakery.example/menu
+ 2  https://bytebakery.example/about
+ 3  https://shop.bytebakery.example.verify-account.example/login
+ 4  https://help.example/shop.bytebakery.example/reset
+ 5  https://shop.bytebakery.example@198.51.100.99/login
+ 6  https://cdn.bytebakery.example/croissant.jpg
+ 7  https://bytebakery-example.example/login
+ 8  http://shop.bytebakery.example/login
+ 9  https://pay.bytebakery.example/checkout?next=https://stats.example/
+10  https://www.bytebakery.example.example/login

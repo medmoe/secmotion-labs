@@ -1,0 +1,7 @@
+step,request,what happened
+1,GET https://shop.bytebakery.example/menu,Alice opens the menu; the response sets her session cookie
+2,GET https://stats.example/count.js,the page's analytics script
+3,GET https://cdn.bytebakery.example/croissant.jpg,the page's picture
+4,GET https://shop.bytebakery.example/cart,she opens her basket
+5,GET https://pay.bytebakery.example/checkout,she goes to pay
+6,GET https://shop.bytebakery.example.verify-account.example/login,"later, she taps a link in an email"
