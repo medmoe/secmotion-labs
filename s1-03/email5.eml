@@ -1,0 +1,15 @@
+Return-Path: <bounce@bytebakkery.example>
+Received: from mail.bytebakkery.example (mail.bytebakkery.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=bytebakkery.example; dkim=none; dmarc=none (p=none) header.from=bytebakkery.example
+From: Byte Bakery Refunds <refunds@bytebakkery.example>
+To: Alice <alice@mail.example>
+Subject: Your refund is waiting
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+We could not take payment for order 1042. Your croissants are on hold.
+Confirm your card within 24 hours or the order is cancelled:
+https://shop.bytebаkery.example/login
+Byte Bakery Support

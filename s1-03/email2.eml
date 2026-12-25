@@ -1,0 +1,16 @@
+Return-Path: <bounce@login-check.example>
+Received: from mail.login-check.example (mail.login-check.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=login-check.example; dkim=pass header.d=login-check.example; dmarc=fail (p=reject) header.from=bytebakery.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=login-check.example; s=mail; h=from:to:subject:date; bh=JQQBPrhnTFGHN6zD/D2l+N5jteprGWkZzEBRMQgYMM0=; b=TF1mX+oHZZSVQ6JS/t1VxreBbcKFkmGxRPbjWqGrBP55cg9REgIqMoYoNQhl0X0xvarmHnidMQ7IIgeHA8cur3X1V/vMRjTd1KcjM6LTgNxYRh6W+sAw5l1U1On7FxrQ0wlpevjHCC5cpA9k+5+KbYMElzkd9fZC80WxMfFtny0=
+From: Byte Bakery Support <support@bytebakery.example>
+To: Alice <alice@mail.example>
+Subject: Order 1042 on hold: confirm your payment within 24 hours
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+We could not take payment for order 1042. Your croissants are on hold.
+Confirm your card within 24 hours or the order is cancelled:
+https://shop.bytebаkery.example/login
+Byte Bakery Support

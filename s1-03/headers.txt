@@ -1,0 +1,54 @@
+===== Email 1 · Your order is ready =====
+Return-Path: <bounce@bytebakery.example>
+Received: from mail.bytebakery.example (mail.bytebakery.example [203.0.113.25]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=bytebakery.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+From: Byte Bakery <orders@bytebakery.example>
+To: Alice <alice@mail.example>
+Subject: Order 1042 confirmed
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+===== Email 2 · Order on hold =====
+Return-Path: <bounce@login-check.example>
+Received: from mail.login-check.example (mail.login-check.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=login-check.example; dkim=pass header.d=login-check.example; dmarc=fail (p=reject) header.from=bytebakery.example
+From: Byte Bakery Support <support@bytebakery.example>
+To: Alice <alice@mail.example>
+Subject: Order 1042 on hold: confirm your payment within 24 hours
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+===== Email 3 · This week at Byte Bakery =====
+Return-Path: <bounce@mailer.example>
+Received: from out.mailer.example (out.mailer.example [198.51.100.20]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=mailer.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+From: Byte Bakery <news@bytebakery.example>
+To: Alice <alice@mail.example>
+Subject: This week at Byte Bakery
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+===== Email 4 · Payment failed =====
+Return-Path: <bounce@xn--bytebkery-4yh.example>
+Received: from mail.xn--bytebkery-4yh.example (mail.xn--bytebkery-4yh.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=xn--bytebkery-4yh.example; dkim=pass header.d=xn--bytebkery-4yh.example; dmarc=pass (p=reject) header.from=xn--bytebkery-4yh.example
+From: Byte Bakery Support <support@xn--bytebkery-4yh.example>
+To: Alice <alice@mail.example>
+Subject: Order 1042 on hold: confirm your payment within 24 hours
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+===== Email 5 · Refund waiting =====
+Return-Path: <bounce@bytebakkery.example>
+Received: from mail.bytebakkery.example (mail.bytebakkery.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=bytebakkery.example; dkim=none; dmarc=none (p=none) header.from=bytebakkery.example
+From: Byte Bakery Refunds <refunds@bytebakkery.example>
+To: Alice <alice@mail.example>
+Subject: Your refund is waiting
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,14 @@
+Return-Path: <bounce@mailer.example>
+Received: from out.mailer.example (out.mailer.example [198.51.100.20]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=mailer.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bytebakery.example; s=mail; h=from:to:subject:date; bh=lMSGcmFa3tEMSonLqjU3GhnLpHAgQi+zvrtmnF5Vv+4=; b=TnYrlq3UjQiXQIsPhveONmrKkvEvAA92LZuppNaU5OaXkr0NFKc5cOVRGWUhpTrY3m5u6qbZGdinarzjUjnEvtI0BjUIuEXHk0qvXry04MwG/1n/7e6WTzVTIvj3st0LvIgZpu+o6rNKj+jqsA/DLwuXnlp3gQ3Mhc4f/Qa5E9w=
+From: Byte Bakery <news@bytebakery.example>
+To: Alice <alice@mail.example>
+Subject: This week at Byte Bakery
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+This week: rye sourdough is back.
+Byte Bakery

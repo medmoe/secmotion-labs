@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" class="nojs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender's Lab · S1.03</title>
+<meta name="description" content="SecMotion Defender's Lab for S1.03 Phishing: Spot the Fake: synthetic data, three questions, checked instantly.">
+<style>
+:root{--bg:#0B1220;--panel:#131C31;--edge:#2A3857;--text:#E8EEF9;--muted:#8A99B8;
+--amber:#FBBF24;--blue:#5B7CFA;--green:#4ADE80;--cyan:#22D3EE;--red:#F87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.55 "DejaVu Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+a{color:var(--cyan)} a:hover{color:var(--text)}
+code,pre,.mono{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace}
+code{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:0 4px;
+font-size:.92em;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--edge);padding-bottom:16px;margin-bottom:8px}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);
+font-size:.9rem;letter-spacing:.04em}
+.brand b{color:var(--text)} .brand .slash{color:var(--green)}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+h1 .id{color:var(--muted);font-weight:normal;margin-right:8px}
+.meta{color:var(--muted);font-size:.92rem;display:flex;gap:6px 18px;flex-wrap:wrap}
+section{background:var(--panel);border:1px solid var(--edge);border-radius:10px;
+padding:16px 18px;margin:18px 0}
+section>h2{font-size:.8rem;letter-spacing:.14em;color:var(--muted);margin:0 0 10px;font-weight:bold}
+.file{border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin:10px 0;background:var(--bg)}
+.filehead{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;
+border-bottom:1px solid var(--edge);font-size:.9rem}
+pre{margin:0;padding:12px;overflow-x:auto;font-size:.88rem;line-height:1.5}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--muted);font-weight:bold}
+td code{white-space:nowrap;overflow-wrap:normal}
+.file td{font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+font-size:.82rem}
+.file td.long{overflow-wrap:anywhere;min-width:17ch}
+.file td.short{white-space:nowrap}
+.file td.text{min-width:16ch}
+@media (max-width:520px){th,td{padding:5px 7px}}
+ol{padding-left:1.4em} li{margin:6px 0}
+.muted{color:var(--muted)}
+.callout{border-left:3px solid var(--amber);padding:6px 12px;margin-top:12px;color:var(--text)}
+details summary{cursor:pointer;color:var(--amber);font-weight:bold;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:8px}
+.answers h2,.answers h3{font-size:1rem}
+.ext{font-size:.75rem;color:var(--muted);border:1px solid var(--edge);border-radius:4px;
+padding:0 5px;margin-left:6px}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--edge);padding-top:14px}
+footer nav{margin-top:8px}
+.q{border-top:1px solid var(--edge);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.q>p.qt{margin:0 0 8px} .q .num{color:var(--amber);font-weight:bold;margin-right:4px}
+.check{background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.nojs .check,.nojs .jsonly,.js .nojsonly{display:none}
+.ask{margin:0 0 6px;color:var(--muted);font-size:.92rem}
+.tip{margin:0 0 6px;color:var(--muted);font-size:.8rem}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0}
+.item+.item{border-top:1px solid var(--edge)}
+.item .lab{flex:1 1 16em;min-width:0;overflow-wrap:break-word}
+.detail{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+select,input[type=text]{font:inherit;font-size:16px;background:var(--panel);color:var(--text);
+border:1px solid var(--edge);border-radius:6px;padding:6px 8px;min-height:40px}
+select{min-width:9.5em} input[type=text]{width:11em}
+.numbox{display:flex;align-items:center;gap:6px;flex-wrap:wrap} .unit{color:var(--muted)}
+.tick{display:flex;gap:10px;align-items:flex-start;flex:1 1 100%;cursor:pointer;min-height:32px}
+input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.chips{display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:6px;
+padding:4px 10px;cursor:pointer;font-family:"DejaVu Sans Mono",ui-monospace,monospace;min-height:40px}
+.fb{flex:1 1 100%;font-size:.9rem;display:none}
+.item.ok .fb,.item.no .fb,.item.shown .fb{display:block}
+.item.ok .fb::before{content:"✓ ";color:var(--green);font-weight:bold}
+.item.no .fb::before{content:"✗ ";color:var(--red);font-weight:bold}
+.item.shown .fb::before{content:"→ ";color:var(--amber);font-weight:bold}
+.item.ok select,.item.ok input[type=text]{border-color:var(--green)}
+.item.no select,.item.no input[type=text]{border-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:inherit;border-radius:6px;padding:8px 16px;min-height:42px;cursor:pointer;
+border:1px solid var(--edge);background:var(--panel);color:var(--text)}
+button.go{background:var(--green);border-color:var(--green);color:var(--bg);font-weight:bold}
+.score{color:var(--muted);font-size:.92rem}
+.score.all{color:var(--green);font-weight:bold}
+.open{margin:0;border-left:3px solid var(--amber);padding-left:10px}
+.discuss{border-left:3px solid var(--cyan);padding:6px 12px;margin:16px 0 4px}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><span><b>Sec<span class="slash">/</span>Motion</b> · Defender's Lab</span></div>
+<h1><span class="id">S1.03</span>Phishing: Spot the Fake</h1>
+<div class="meta"><span>Security+ (SY0-701): 2.2 (phishing, impersonation, typosquatting), 4.5 (email security: SPF, DKIM, DMARC), 5.6 (security awareness)</span>
+<span>~10–15 min · beginner</span></div>
+</header>
+<section><h2>THE DATA</h2>
+<p>The headers of five emails Alice's mail provider received (Byte Bakery, Alice and Mallory are made up; every name is a reserved .example name). Open <code>headers.txt</code> (or any <code>.eml</code> in a mail client's "show original" view) and answer:</p>
+<div class='file'><div class='filehead'><span class='mono'>email1.eml</span><a href='email1.eml' download>⬇ download</a></div><pre>Return-Path: &lt;bounce@bytebakery.example&gt;
+Received: from mail.bytebakery.example (mail.bytebakery.example [203.0.113.25]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=bytebakery.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bytebakery.example; s=mail; h=from:to:subject:date; bh=osfQ4dFjBFsHA7WTbEa2QT87KHDMRLYlHWxhQxBfmV0=; b=MS+rRG3vjyYVQYOrzl0VCZtgfAsUYB3ojdm1BTP0ElSKotHOjtbNc1Vr/6QposAWRAzrB1dOsUTFS5xhixVzt7OqGjucrEgKXgDRO1JIhfCBlKhOfEll+s1wCyE2O4j2CKOqXhXAByIzJ/xkC36wg5kbrrg5+frw6JnkrCIJL6E=
+From: Byte Bakery &lt;orders@bytebakery.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: Order 1042 confirmed
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+Order 1042 is confirmed: 3 croissants, ready at 8 am.
+https://shop.bytebakery.example/orders/1042
+Byte Bakery</pre></div><div class='file'><div class='filehead'><span class='mono'>email2.eml</span><a href='email2.eml' download>⬇ download</a></div><pre>Return-Path: &lt;bounce@login-check.example&gt;
+Received: from mail.login-check.example (mail.login-check.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=login-check.example; dkim=pass header.d=login-check.example; dmarc=fail (p=reject) header.from=bytebakery.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=login-check.example; s=mail; h=from:to:subject:date; bh=JQQBPrhnTFGHN6zD/D2l+N5jteprGWkZzEBRMQgYMM0=; b=TF1mX+oHZZSVQ6JS/t1VxreBbcKFkmGxRPbjWqGrBP55cg9REgIqMoYoNQhl0X0xvarmHnidMQ7IIgeHA8cur3X1V/vMRjTd1KcjM6LTgNxYRh6W+sAw5l1U1On7FxrQ0wlpevjHCC5cpA9k+5+KbYMElzkd9fZC80WxMfFtny0=
+From: Byte Bakery Support &lt;support@bytebakery.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: Order 1042 on hold: confirm your payment within 24 hours
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+We could not take payment for order 1042. Your croissants are on hold.
+Confirm your card within 24 hours or the order is cancelled:
+https://shop.bytebаkery.example/login
+Byte Bakery Support</pre></div><div class='file'><div class='filehead'><span class='mono'>email3.eml</span><a href='email3.eml' download>⬇ download</a></div><pre>Return-Path: &lt;bounce@mailer.example&gt;
+Received: from out.mailer.example (out.mailer.example [198.51.100.20]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=mailer.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bytebakery.example; s=mail; h=from:to:subject:date; bh=lMSGcmFa3tEMSonLqjU3GhnLpHAgQi+zvrtmnF5Vv+4=; b=TnYrlq3UjQiXQIsPhveONmrKkvEvAA92LZuppNaU5OaXkr0NFKc5cOVRGWUhpTrY3m5u6qbZGdinarzjUjnEvtI0BjUIuEXHk0qvXry04MwG/1n/7e6WTzVTIvj3st0LvIgZpu+o6rNKj+jqsA/DLwuXnlp3gQ3Mhc4f/Qa5E9w=
+From: Byte Bakery &lt;news@bytebakery.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: This week at Byte Bakery
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+This week: rye sourdough is back.
+Byte Bakery</pre></div><div class='file'><div class='filehead'><span class='mono'>email4.eml</span><a href='email4.eml' download>⬇ download</a></div><pre>Return-Path: &lt;bounce@xn--bytebkery-4yh.example&gt;
+Received: from mail.xn--bytebkery-4yh.example (mail.xn--bytebkery-4yh.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=xn--bytebkery-4yh.example; dkim=pass header.d=xn--bytebkery-4yh.example; dmarc=pass (p=reject) header.from=xn--bytebkery-4yh.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xn--bytebkery-4yh.example; s=mail; h=from:to:subject:date; bh=JQQBPrhnTFGHN6zD/D2l+N5jteprGWkZzEBRMQgYMM0=; b=L1OGFMieM1RkF27En8TIyPGOexniwavG+fTDagSr+7D9Eqm8W6BmCjYwNw71aqTVIoYdFiY61PQtmJam+pa+fgrUH4jHINA1pSKMWHFyVhiWBmejWaDBn2U1iogPxxBUeE0lEzXUVbcm7rCjDQHKQJAggQsnZdu6O/7HLYR3VRw=
+From: Byte Bakery Support &lt;support@xn--bytebkery-4yh.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: Order 1042 on hold: confirm your payment within 24 hours
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+We could not take payment for order 1042. Your croissants are on hold.
+Confirm your card within 24 hours or the order is cancelled:
+https://shop.bytebаkery.example/login
+Byte Bakery Support</pre></div><div class='file'><div class='filehead'><span class='mono'>email5.eml</span><a href='email5.eml' download>⬇ download</a></div><pre>Return-Path: &lt;bounce@bytebakkery.example&gt;
+Received: from mail.bytebakkery.example (mail.bytebakkery.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=bytebakkery.example; dkim=none; dmarc=none (p=none) header.from=bytebakkery.example
+From: Byte Bakery Refunds &lt;refunds@bytebakkery.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: Your refund is waiting
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+We could not take payment for order 1042. Your croissants are on hold.
+Confirm your card within 24 hours or the order is cancelled:
+https://shop.bytebаkery.example/login
+Byte Bakery Support</pre></div><div class='file'><div class='filehead'><span class='mono'>headers.txt</span><a href='headers.txt' download>⬇ download</a></div><pre>===== Email 1 · Your order is ready =====
+Return-Path: &lt;bounce@bytebakery.example&gt;
+Received: from mail.bytebakery.example (mail.bytebakery.example [203.0.113.25]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=bytebakery.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+From: Byte Bakery &lt;orders@bytebakery.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: Order 1042 confirmed
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+===== Email 2 · Order on hold =====
+Return-Path: &lt;bounce@login-check.example&gt;
+Received: from mail.login-check.example (mail.login-check.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=login-check.example; dkim=pass header.d=login-check.example; dmarc=fail (p=reject) header.from=bytebakery.example
+From: Byte Bakery Support &lt;support@bytebakery.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: Order 1042 on hold: confirm your payment within 24 hours
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+===== Email 3 · This week at Byte Bakery =====
+Return-Path: &lt;bounce@mailer.example&gt;
+Received: from out.mailer.example (out.mailer.example [198.51.100.20]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=mailer.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+From: Byte Bakery &lt;news@bytebakery.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: This week at Byte Bakery
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+===== Email 4 · Payment failed =====
+Return-Path: &lt;bounce@xn--bytebkery-4yh.example&gt;
+Received: from mail.xn--bytebkery-4yh.example (mail.xn--bytebkery-4yh.example [198.51.100.66]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=xn--bytebkery-4yh.example; dkim=pass header.d=xn--bytebkery-4yh.example; dmarc=pass (p=reject) header.from=xn--bytebkery-4yh.example
+From: Byte Bakery Support &lt;support@xn--bytebkery-4yh.example&gt;
+To: Alice &lt;alice@mail.example&gt;
+Subject: Order 1042 on hold: confirm your payment within 24 hours</pre><p class='muted'>… 14 more lines in the file.</p></div>
+</section>
+<section><h2>QUESTIONS</h2>
+<p class="muted jsonly">Answer on the page and press <strong>Check</strong>: right answers explain
+why, wrong ones get a hint, so try again. Your answers stay in this browser only.</p>
+<p class="muted nojsonly">Turn on JavaScript to check your answers here; the full worked answers
+are at the end.</p>
+<div class='q'><p class='qt'><span class='num'>1.</span>For each email, read <code>From:</code> and <code>Authentication-Results:</code>. Who really sent it: Byte Bakery, or someone else?</p><div class='check' data-q='1'><p class='ask'>Who really sent each email?</p><div class='item' data-i='0'><span class='lab'>1 · Your order is ready</span><select id='q1-0' aria-label='1 · Your order is ready'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='1'><span class='lab'>2 · Order on hold</span><select id='q1-1' aria-label='2 · Order on hold'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='2'><span class='lab'>3 · This week at Byte Bakery</span><select id='q1-2' aria-label='3 · This week at Byte Bakery'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='3'><span class='lab'>4 · Payment failed</span><select id='q1-3' aria-label='4 · Payment failed'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='item' data-i='4'><span class='lab'>5 · Refund waiting</span><select id='q1-4' aria-label='5 · Refund waiting'><option value=''>choose…</option><option>Byte Bakery</option><option>someone else</option></select><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div><div class='q'><p class='qt'><span class='num'>2.</span>Byte Bakery publishes <code>p=reject</code>. Which emails did Alice's provider reject?</p><div class='check' data-q='2'><p class='ask'>Tick every email the provider rejected.</p><div class='item' data-i='0'><label class='tick'><input type='checkbox' id='q2-0'><span class='lab'>1 · Your order is ready</span></label><div class='fb'></div></div><div class='item' data-i='1'><label class='tick'><input type='checkbox' id='q2-1'><span class='lab'>2 · Order on hold</span></label><div class='fb'></div></div><div class='item' data-i='2'><label class='tick'><input type='checkbox' id='q2-2'><span class='lab'>3 · This week at Byte Bakery</span></label><div class='fb'></div></div><div class='item' data-i='3'><label class='tick'><input type='checkbox' id='q2-3'><span class='lab'>4 · Payment failed</span></label><div class='fb'></div></div><div class='item' data-i='4'><label class='tick'><input type='checkbox' id='q2-4'><span class='lab'>5 · Refund waiting</span></label><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div><div class='q'><p class='qt'><span class='num'>3.</span>Which emails reached Alice's inbox although Byte Bakery did not send them? These are the ones only a careful reader (or a password manager) catches.</p><div class='check' data-q='3'><p class='ask'>Tick the fakes that still reached the inbox.</p><div class='item' data-i='0'><label class='tick'><input type='checkbox' id='q3-0'><span class='lab'>1 · Your order is ready</span></label><div class='fb'></div></div><div class='item' data-i='1'><label class='tick'><input type='checkbox' id='q3-1'><span class='lab'>2 · Order on hold</span></label><div class='fb'></div></div><div class='item' data-i='2'><label class='tick'><input type='checkbox' id='q3-2'><span class='lab'>3 · This week at Byte Bakery</span></label><div class='fb'></div></div><div class='item' data-i='3'><label class='tick'><input type='checkbox' id='q3-3'><span class='lab'>4 · Payment failed</span></label><div class='fb'></div></div><div class='item' data-i='4'><label class='tick'><input type='checkbox' id='q3-4'><span class='lab'>5 · Refund waiting</span></label><div class='fb'></div></div><div class='btns'><button type='button' class='go'>Check</button><button type='button' class='show'>Show the answers</button><span class='score' aria-live='polite'></span></div></div></div>
+<p class='discuss'><strong>Your turn:</strong> Which header do you read first when an email looks off? Reply with its name. Reply under the video.</p>
+<details class='answers'><summary>▸ The full worked answers</summary><h2>Worked answers</h2>
+<div class='scroll'><table><thead><tr><th>#</th><th>From domain</th><th>SPF (for)</th><th>DKIM (d=)</th><th>DMARC</th><th>Provider</th><th>Really Byte Bakery?</th></tr></thead><tbody><tr><td>1</td><td><code>bytebakery.example</code></td><td>pass (<code>bytebakery.example</code>)</td><td>pass (<code>bytebakery.example</code>)</td><td>pass</td><td>delivered</td><td>yes</td></tr><tr><td>2</td><td><code>bytebakery.example</code></td><td>pass (<code>login-check.example</code>)</td><td>pass (<code>login-check.example</code>)</td><td>fail</td><td>rejected</td><td>no</td></tr><tr><td>3</td><td><code>bytebakery.example</code></td><td>pass (<code>mailer.example</code>)</td><td>pass (<code>bytebakery.example</code>)</td><td>pass</td><td>delivered</td><td>yes</td></tr><tr><td>4</td><td><code>xn--bytebkery-4yh.example</code></td><td>pass (<code>xn--bytebkery-4yh.example</code>)</td><td>pass (<code>xn--bytebkery-4yh.example</code>)</td><td>pass</td><td>delivered</td><td>no</td></tr><tr><td>5</td><td><code>bytebakkery.example</code></td><td>pass (<code>bytebakkery.example</code>)</td><td>none (<code>-</code>)</td><td>none</td><td>delivered</td><td>no</td></tr></tbody></table></div>
+<ul><li>Email 1: From <code>bytebakery.example</code> and DMARC passes (SPF aligned with bytebakery.example).</li><li>Email 2: From claims <code>bytebakery.example</code>, but SPF and DKIM passed for <code>login-check.example</code>, not Byte Bakery: DMARC fails.</li><li>Email 3: From <code>bytebakery.example</code> and DMARC passes (DKIM aligned with bytebakery.example).</li><li>Email 4: From is <code>xn--bytebkery-4yh.example</code>: punycode for a name with a Cyrillic letter. Everything passes, for Mallory's own domain.</li><li>Email 5: From is <code>bytebakkery.example</code>: a doubled letter. It passes SPF for its own domain.</li></ul></details>
+</section>
+<section><h2>GO FURTHER (EXTERNAL, FREE, LEGAL)</h2><ul><li><a href='https://phishingquiz.withgoogle.com/' rel='noopener'>Google: Phishing Quiz (Jigsaw)</a><span class='ext'>external</span> <span class='muted'>eight realistic emails: spot the phish, with explanations</span></li><li><a href='https://tryhackme.com/room/phishingemails1tryoe' rel='noopener'>TryHackMe: Phishing Analysis Fundamentals</a><span class='ext'>external</span> <span class='muted'>free room: read real-looking headers in a sandbox (external)</span></li></ul></section>
+<footer>Everything here is synthetic: Byte Bakery is fictional, names are reserved
+<span class="mono">.example</span> domains, addresses are documentation IPs.
+Analysis and defence only.
+<nav><a href="../">All labs ▸</a></nav></footer>
+</main>
+<script type="application/json" id="key">{"id": "S1.03", "checks": {"1": {"kind": "choice", "ask": "Who really sent each email?", "options": ["Byte Bakery", "someone else"], "items": [{"label": "1 · Your order is ready", "answer": "Byte Bakery", "why": "From <code>bytebakery.example<\/code> and DMARC passes (SPF aligned with bytebakery.example).", "hint": "Read the domain after @ in From, then check that DMARC passed for it (<code>header.from=<\/code>)."}, {"label": "2 · Order on hold", "answer": "someone else", "why": "From claims <code>bytebakery.example<\/code>, but SPF and DKIM passed for <code>login-check.example<\/code>, not Byte Bakery: DMARC fails.", "hint": "Read the domain after @ in From, then check that DMARC passed for it (<code>header.from=<\/code>)."}, {"label": "3 · This week at Byte Bakery", "answer": "Byte Bakery", "why": "From <code>bytebakery.example<\/code> and DMARC passes (DKIM aligned with bytebakery.example).", "hint": "Read the domain after @ in From, then check that DMARC passed for it (<code>header.from=<\/code>)."}, {"label": "4 · Payment failed", "answer": "someone else", "why": "From is <code>xn--bytebkery-4yh.example<\/code>: punycode for a name with a Cyrillic letter. Everything passes, for Mallory's own domain.", "hint": "Read the domain after @ in From, then check that DMARC passed for it (<code>header.from=<\/code>)."}, {"label": "5 · Refund waiting", "answer": "someone else", "why": "From is <code>bytebakkery.example<\/code>: a doubled letter. It passes SPF for its own domain.", "hint": "Read the domain after @ in From, then check that DMARC passed for it (<code>header.from=<\/code>)."}]}, "2": {"kind": "ticks", "ask": "Tick every email the provider rejected.", "items": [{"label": "1 · Your order is ready", "answer": false, "why": "dmarc=pass for <code>bytebakery.example<\/code>: delivered.", "hint": "Rejected = DMARC failed and the From domain says p=reject."}, {"label": "2 · Order on hold", "answer": true, "why": "dmarc=fail for <code>bytebakery.example<\/code> with p=reject: rejected.", "hint": "Rejected = DMARC failed and the From domain says p=reject."}, {"label": "3 · This week at Byte Bakery", "answer": false, "why": "dmarc=pass for <code>bytebakery.example<\/code>: delivered.", "hint": "Rejected = DMARC failed and the From domain says p=reject."}, {"label": "4 · Payment failed", "answer": false, "why": "dmarc=pass for <code>xn--bytebkery-4yh.example<\/code>: delivered.", "hint": "Rejected = DMARC failed and the From domain says p=reject."}, {"label": "5 · Refund waiting", "answer": false, "why": "dmarc=none for <code>bytebakkery.example<\/code>: delivered.", "hint": "Rejected = DMARC failed and the From domain says p=reject."}]}, "3": {"kind": "ticks", "ask": "Tick the fakes that still reached the inbox.", "items": [{"label": "1 · Your order is ready", "answer": false, "why": "From <code>bytebakery.example<\/code> and DMARC passes (SPF aligned with bytebakery.example).", "hint": "Delivered, but is the From domain really bytebakery.example?"}, {"label": "2 · Order on hold", "answer": false, "why": "From claims <code>bytebakery.example<\/code>, but SPF and DKIM passed for <code>login-check.example<\/code>, not Byte Bakery: DMARC fails.", "hint": "Delivered, but is the From domain really bytebakery.example?"}, {"label": "3 · This week at Byte Bakery", "answer": false, "why": "From <code>bytebakery.example<\/code> and DMARC passes (DKIM aligned with bytebakery.example).", "hint": "Delivered, but is the From domain really bytebakery.example?"}, {"label": "4 · Payment failed", "answer": true, "why": "From is <code>xn--bytebkery-4yh.example<\/code>: punycode for a name with a Cyrillic letter. Everything passes, for Mallory's own domain.", "hint": "Delivered, but is the From domain really bytebakery.example?"}, {"label": "5 · Refund waiting", "answer": true, "why": "From is <code>bytebakkery.example<\/code>: a doubled letter. It passes SPF for its own domain.", "hint": "Delivered, but is the From domain really bytebakery.example?"}]}}}</script>
+<script>
+(function(){
+document.documentElement.className='js';
+var K=JSON.parse(document.getElementById('key').textContent),C=K.checks,store='secmotion-lab:'+K.id;
+function load(){try{return JSON.parse(localStorage.getItem(store))||{}}catch(e){return {}}}
+function save(){var s={};document.querySelectorAll('.check input,.check select').forEach(function(e){
+ s[e.id]=e.type==='checkbox'?e.checked:e.value});try{localStorage.setItem(store,JSON.stringify(s))}catch(e){}}
+var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',MULT={k:1e3,thousand:1e3,m:1e6,million:1e6,mn:1e6,b:1e9,bn:1e9,
+ billion:1e9,t:1e12,trillion:1e12};
+function num(s,unit){s=s.toLowerCase().replace(/[−–]/g,'-').replace(/[€$£]/g,'').replace(/^\s*(?:eur|usd|gbp)\s*/,'');
+ var d=s.match(/^\s*(\d+)\s*(?:min|m|:)\s*(\d+(?:\.\d+)?)?\s*(?:s|sec)?\s*$/);
+ if(d&&unit==='seconds')return 60*d[1]+(d[2]?+d[2]:0);
+ if(unit){var u=unit.toLowerCase().trim(),w=s.trim().match(/^(.*\d)\s*([a-z]+)\.?$/);
+  if(u&&s.trim().endsWith(u))s=s.trim().slice(0,-u.length);
+  else if(w&&!MULT[w[2]]&&(u.indexOf(w[2])===0||w[2].length>2&&u.indexOf(w[2].slice(0,-1))===0))s=w[1]}
+ s=s.replace(/[,\s_ ]/g,'').replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){
+  return '^'+m.split('').map(function(c){var d=SUP.indexOf(c);return d<0?'-':d}).join('')});
+ s=s.replace(/(?:×|x|\*)10\^?(-?\d+)/,'e$1').replace(/^10\^(-?\d+)/,'1e$1');
+ var m=s.match(/^(-?\d*\.?\d+(?:e[-+]?\d+)?)([a-z]*)$/);if(!m)return NaN;
+ if(!m[2])return parseFloat(m[1]);return MULT[m[2]]?parseFloat(m[1])*MULT[m[2]]:NaN}
+function same(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0})}
+function read(q,c,i,el){var key='q'+q+'-'+i;
+ if(c.kind==='choice')return el.querySelector('select').value;
+ if(c.kind==='ticks')return el.querySelector('input').checked;
+ if(c.kind==='multi')return c.options.filter(function(o,j){return document.getElementById(key+'-'+j).checked});
+ return el.querySelector('input').value}
+function right(c,it,v){if(c.kind==='number'){if(!v.trim())return null;var x=num(v,it.unit);if(isNaN(x))return 'bad';
+  return Math.abs(x-it.answer)<=Math.max((it.tol||0)*Math.abs(it.answer),1e-9)}
+ if(c.kind==='multi')return same(v,it.answer);if(c.kind==='choice'&&!v)return null;return v===it.answer}
+function shown(c,it){if(c.kind==='ticks')return it.answer?'tick it':'leave it';
+ if(c.kind==='multi')return it.answer.length?it.answer.join(' + '):'none';
+ if(c.kind==='number')return Number(it.answer).toLocaleString('en-US')+(it.unit?' '+it.unit:'');return it.answer}
+function check(box,reveal){var q=box.dataset.q,c=C[q],ok=0,blank=0;
+ box.querySelectorAll('.item').forEach(function(el){var i=+el.dataset.i,it=c.items[i],fb=el.querySelector('.fb');
+  el.classList.remove('ok','no','shown');var r=right(c,it,read(q,c,i,el));
+  if(reveal&&r!==true){el.classList.add('shown');fb.innerHTML=shown(c,it)+': '+it.why;return}
+  if(r===null){blank++;return}
+  if(r==='bad'){el.classList.add('no');fb.textContent='I can’t read that as a number. Try 263158, 2.6e5 or 18 billion.';return}
+  if(r){ok++;el.classList.add('ok');fb.innerHTML=it.why}
+  else{el.classList.add('no');fb.innerHTML=it.hint||(c.kind==='number'?'Not quite: check the arithmetic and the unit.':'Not quite: look at the data again.')}});
+ var n=c.items.length,sc=box.querySelector('.score');
+ sc.className='score'+(ok===n?' all':'');
+ sc.textContent=reveal?'answers shown':ok===n?'All '+n+' right ✓':ok+' of '+n+' right'+(blank?' · '+blank+' not answered':'')}
+var saved=load();
+document.querySelectorAll('.check input,.check select').forEach(function(e){if(e.id in saved){
+ if(e.type==='checkbox')e.checked=saved[e.id];else e.value=saved[e.id]}e.addEventListener('change',save)});
+document.querySelectorAll('.check').forEach(function(box){
+ box.querySelector('.go').addEventListener('click',function(){check(box,false)});
+ box.querySelector('.show').addEventListener('click',function(){check(box,true)});
+ box.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type==='text'){ev.preventDefault();check(box,false)}})});
+})();
+</script>
+</body></html>

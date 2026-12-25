@@ -1,0 +1,15 @@
+Return-Path: <bounce@bytebakery.example>
+Received: from mail.bytebakery.example (mail.bytebakery.example [203.0.113.25]) by mx.mail.example with ESMTPS; Fri, 11 Dec 2026 07:42:14 +0000
+Authentication-Results: mx.mail.example; spf=pass smtp.mailfrom=bytebakery.example; dkim=pass header.d=bytebakery.example; dmarc=pass (p=reject) header.from=bytebakery.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bytebakery.example; s=mail; h=from:to:subject:date; bh=osfQ4dFjBFsHA7WTbEa2QT87KHDMRLYlHWxhQxBfmV0=; b=MS+rRG3vjyYVQYOrzl0VCZtgfAsUYB3ojdm1BTP0ElSKotHOjtbNc1Vr/6QposAWRAzrB1dOsUTFS5xhixVzt7OqGjucrEgKXgDRO1JIhfCBlKhOfEll+s1wCyE2O4j2CKOqXhXAByIzJ/xkC36wg5kbrrg5+frw6JnkrCIJL6E=
+From: Byte Bakery <orders@bytebakery.example>
+To: Alice <alice@mail.example>
+Subject: Order 1042 confirmed
+Date: Fri, 11 Dec 2026 07:42:13 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Alice,
+Order 1042 is confirmed: 3 croissants, ready at 8 am.
+https://shop.bytebakery.example/orders/1042
+Byte Bakery
